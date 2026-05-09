@@ -1,0 +1,69 @@
+{
+  "name": "wormr",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:renderer dev:electron",
+    "dev:renderer": "vite --config vite.renderer.config.ts",
+    "dev:electron": "npm run build:electron && npm run build:preload && electron .",
+    "build": "npm run build:renderer && npm run build:electron && npm run build:preload",
+    "build:renderer": "tsc -p tsconfig.json --noEmit && vite build --config vite.renderer.config.ts",
+    "build:electron": "vite build --config vite.main.config.ts",
+    "build:preload": "vite build --config vite.preload.config.ts",
+    "preview": "npm run build && electron .",
+    "package": "electron-builder",
+    "test:dedust-quote": "npx tsx scripts/test-dedust-quote.ts",
+    "dedust:pools": "npx tsx scripts/dedust/01-list-pools.ts",
+    "dedust:pool-check": "npx tsx scripts/dedust/02-sdk-pool-check.ts",
+    "dedust:quote": "npx tsx scripts/dedust/03-sdk-quote-calc.ts",
+    "dedust:build-swap": "npx tsx scripts/dedust/04-build-swap-message.ts"
+  },
+  "dependencies": {
+    "@dedust/sdk": "^0.8.7",
+    "@ton/core": "^0.63.1",
+    "@ton/crypto": "^3.3.0",
+    "@ton/ton": "^16.2.4",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.378.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.23.1",
+    "tailwind-merge": "^2.3.0",
+    "vite-plugin-node-polyfills": "^0.26.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@types/react": "^18.3.2",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "electron": "^30.0.3",
+    "electron-builder": "^24.13.3",
+    "npm-run-all": "^4.1.5",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11"
+  },
+  "build": {
+    "appId": "com.wormr.app",
+    "productName": "WORMR",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.finance",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    }
+  }
+}
